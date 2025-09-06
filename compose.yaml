@@ -45,6 +45,14 @@ services:
       mongodb:
         condition: service_healthy
 
+  agent:
+    container_name: agent
+    image: agent
+    networks:
+      - app_net
+    ports:
+      - 5007:5007
+
 networks:
   app_net:
     name: app_net
